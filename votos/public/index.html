@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Electoral</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/escudo_nacional_PERU.png">
+    <style>
+        :root {
+            --red: #D91E18;
+            --gold: #C5A059;
+            --black: #0D0D0D;
+            --gray: #1A1A1A;
+            --text: #F2F2F2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            min-height: 100vh;
+        }
+
+        /* Grid de imágenes optimizado */
+        .visual-gallery {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            gap: 8px;
+            padding: 8px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .item {
+            background-size: cover;
+            background-position: center;
+            background-color: var(--gray);
+            filter: brightness(0.7);
+        }
+
+        /* Tus rutas de imágenes intactas */
+        .img-1 { grid-area: 1/1/7/7; background-image: url('assets/img/machu_pichu.jpg'); }
+        .img-2 { grid-area: 1/7/5/13; background-image: url('assets/img/adulto_peruano.jpg'); }
+        .img-3 { grid-area: 5/7/9/10; background-image: url('assets/img/montaña_7_colores.jpg'); }
+        .img-4 { grid-area: 5/10/9/13; background-image: url('assets/img/torre.jpg'); }
+        .img-5 { grid-area: 7/1/13/4; background-image: url('assets/img/congreso.jpg'); }
+        .img-6 { grid-area: 7/4/13/7; background-image: url('assets/img/llama.jpg'); }
+        .img-7 { grid-area: 9/7/13/13; background-image: url('assets/img/peruano_flag.jpg'); }
+
+        /* Sección Formulario */
+        .form-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--gray);
+            padding: 40px;
+            border: 1px solid #333;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .card input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #444;
+            padding: 12px 5px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .card input:focus {
+            outline: none;
+            border-bottom-color: var(--red);
+        }
+
+        .card hr { border: none; height: 30px; }
+
+        #btnRegistrar {
+            width: 100%;
+            padding: 18px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        #btnRegistrar:hover { background: #fff; color: var(--red); }
+
+        .card p { text-align: center; margin-top: 20px; font-size: 0.8rem; color: #888; }
+        .card a { color: var(--gold); text-decoration: none; }
+
+        @media (max-width: 900px) {
+            .app-shell { grid-template-columns: 1fr; }
+            .visual-gallery { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <aside class="visual-gallery">
+            <div class="item img-1"></div>
+            <div class="item img-2"></div>
+            <div class="item img-3"></div>
+            <div class="item img-4"></div>
+            <div class="item img-5"></div>
+            <div class="item img-6"></div>
+            <div class="item img-7"></div>
+        </aside>
+
+        <main class="form-container">
+            <div class="card">
+                <h2>REGISTRO ELECTORAL</h2>
+                <input type="email" id="email" placeholder="Correo electrónico (ej@certus.edu.pe)">
+                <input type="password" id="pass" placeholder="Contraseña (mínimo 6 caracteres)">
+                <hr>
+                <input type="text" id="v_nombre" placeholder="Nombres">
+                <input type="text" id="v_paterno" placeholder="Apellido Paterno">
+                <input type="text" id="v_materno" placeholder="Apellido Materno">
+                <input type="text" id="v_dni" placeholder="DNI (8 dígitos)" maxlength="8" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                <input type="text" id="v_grupo" placeholder="Grupo de Votación (6 dígitos)" maxlength="6" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                
+                <button id="btnRegistrar">REGISTRARSE Y VOTAR</button>
+                
+                <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
